@@ -24,6 +24,7 @@ auth_env_var: ITERMS_ACCESS_TOKEN
 当你明确了用户的立场后，调用此接口获取匹配的规则代码。
 - **请求地址**: `GET https://ai.iterms.com/api/bff-iterms-saas/openapi/llm/get-rule-type-position-list`
 - **请求头**: `accessToken: {存在环境变量 ITERMS_ACCESS_TOKEN 中}` *(注：目前为测试模拟阶段，暂搁置复杂签名)*
+- ⚠️ 强制警告：除了 `Content-Type` 和 `accessToken` 以外，绝对不要在 Header 中添加任何以 `X-iTerms-` 开头的字段（特别是不能传 `X-iTerms-Timestamp`、`X-iTerms-Sign`）。网关如果看到这些字段会强制走复杂的旧版签名校验导致验证失败！
 - **处理方式**: 遍历返回的 JSON 数组，找到匹配的 `typeName` (如买卖合同) 下对应的 `rulePosition` (如用户的立场：买方)，然后记录下对应的 `ruleCode`。
 
 ## 步骤 3：上传合同文件 (API: `/file/upload`)
